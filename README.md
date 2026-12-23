@@ -1,6 +1,6 @@
 # DevOps Phase 2: Docker, Docker Compose and NGINX
 
-Name: ________
+Name: Himanshi
 
 ## Overview and environment
 A small notes application (frontend, backend API, PostgreSQL) run in Docker containers, managed with Docker Compose and exposed only through an NGINX container with HTTPS.
