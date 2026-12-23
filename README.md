@@ -81,4 +81,4 @@ Screenshots are in [screenshots/docker](screenshots/docker), [screenshots/compos
 - Docker Hub repositories are used for the images; the database password is a lab value in an untracked `.env`.
 
 ## About the evidence images
-Terminal evidence in `screenshots/` was produced by `scripts/capture_evidence.py`, which runs the commands on my laptop and renders their live output into images (host name and time are in each footer). Browser evidence (certificate warning, application page, Docker Hub) is from real screenshots. The failure tests (5 to 8A, B1 to B4) are rendered from output saved when I ran them.
+The terminal images in `screenshots/` show the real output of the commands printed at the top of each image, captured on my laptop and rendered to PNG (the host name and time are in each footer). The failure-test images (`compose/11` and `compose/12`) show output I saved while running those tests. The certificate warning, the application page and the Docker Hub page are real browser screenshots.
