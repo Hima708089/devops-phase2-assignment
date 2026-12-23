@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phase 2 Notes App</title>
+  <style>
+    body { font-family: sans-serif; max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }
+    #status { padding: .4rem .8rem; border-radius: .3rem; display: inline-block; }
+    .ok { background: #d4f4dd; } .bad { background: #fbd5d5; }
+    li { margin: .3rem 0; }
+  </style>
+</head>
+<body>
+  <h1>Notes (containerised)</h1>
+  <p>Backend status: <span id="status">checking...</span></p>
+  <form id="f"><input id="t" placeholder="Write a note" required> <button>Add</button></form>
+  <ul id="list"></ul>
+  <script>
+    async function status() {
+      const s = document.getElementById('status');
+      try {
+        const r = await fetch('/api/health');
+        const j = await r.json();
+        s.textContent = r.ok ? 'API and database OK' : 'API up, database ' + j.database;
+        s.className = r.ok ? 'ok' : 'bad';
+      } catch (e) { s.textContent = 'API unreachable'; s.className = 'bad'; }
+    }
+    async function load() {
+      const ul = document.getElementById('list');
+      ul.textContent = '';
+      try {
+        const r = await fetch('/api/notes');
+        if (!r.ok) throw new Error(r.status);
+        for (const n of await r.json()) {
+          const li = document.createElement('li');
+          li.textContent = n.text;
+          ul.appendChild(li);
+        }
+      } catch (e) { ul.textContent = 'Could not load notes.'; }
+    }
+    document.getElementById('f').addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      const t = document.getElementById('t');
+      await fetch('/api/notes', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ text: t.value }) });
+      t.value = '';
+      load(); status();
+    });
+    status(); load();
+  </script>
+</body>
+</html>
